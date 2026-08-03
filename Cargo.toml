@@ -1,0 +1,53 @@
+[package]
+name = "kstv_hub_bot"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Discord
+serenity = { version = "0.12", default-features = false, features = [
+    "client",
+    "gateway",
+    "rustls_backend",
+    "model",
+    "cache",
+    "http",
+    "utils",
+    "builder",
+] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Base de données (PostgreSQL)
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio-rustls",
+    "postgres",
+    "chrono",
+    "uuid",
+] }
+
+# Config / env
+dotenvy = "0.15"
+
+# HTTP (appels API externes, ex: Gemini)
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# Sérialisation
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Utilitaires
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+async-trait = "0.1"
+base64 = "0.21"
+
+# Logs
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Erreurs
+thiserror = "2"
+anyhow = "1"

@@ -1,0 +1,34 @@
+name: Build (musl static binary)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer le toolchain Rust + la cible musl
+        run: |
+          rustup target add x86_64-unknown-linux-musl
+
+      - name: Installer musl-tools (nécessaire pour compiler certaines dépendances en musl)
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: musl-release
+
+      - name: Build release (musl)
+        run: cargo build --release --target x86_64-unknown-linux-musl
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kstv_hub_bot-linux-musl
+          path: target/x86_64-unknown-linux-musl/release/kstv_hub_bot
+          if-no-files-found: error
