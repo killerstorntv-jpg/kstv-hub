@@ -1,0 +1,2 @@
+-- Empty migration to resync after migration 0012 modification
+-- sqlx will record this as applied
